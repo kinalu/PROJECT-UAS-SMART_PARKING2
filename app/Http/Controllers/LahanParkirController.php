@@ -13,6 +13,13 @@ class LahanParkirController extends Controller
         return view('lahan.index', compact('lahan'));
     }
 
+    public function data()
+    {
+        return response()->json(
+            LahanParkir::orderBy('id', 'asc')->get()
+        );
+    }
+
     public function updateStatus(Request $request)
     {
         LahanParkir::where('id', $request->lahan_id)

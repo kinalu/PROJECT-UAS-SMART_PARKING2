@@ -81,7 +81,7 @@
 
         <!-- HEADER -->
         <div class="mb-4 text-center">
-            <h2 class="dashboard-title"> Smart Parking Monitoring</h2>
+            <h2 class="dashboard-title">Smart Parking Monitoring</h2>
             <p class="mb-0">Realtime IoT Dashboard • NodeMCU ESP8266 • Laravel</p>
         </div>
 
@@ -92,7 +92,8 @@
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>RFID</th>
+                            <th>Plat Mobil</th>
+                            <th>Nama</th>
                             <th>Lahan</th>
                             <th>Waktu Masuk</th>
                             <th>Waktu Keluar</th>
@@ -103,7 +104,7 @@
                     </thead>
                     <tbody id="parking-body">
                         <tr>
-                            <td colspan="8">⏳ Memuat data...</td>
+                            <td colspan="9">⏳ Memuat data...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -119,11 +120,17 @@
 
     <!-- AJAX SCRIPT -->
     <script>
+        // Map RFID ke nama pengguna
+        const rfidMap = {
+            "E1DF5B53": "Dadang",
+            "1132E16": "Dudung",
+            "C0CCFC5F": "Diding",
+            "E1B98853": "Dodong"
+        };
+
         function formatWaktu(waktu) {
             if (!waktu) return '-';
-
             let date = new Date(waktu);
-
             return date.toLocaleString('id-ID', {
                 day: '2-digit',
                 month: '2-digit',
@@ -141,17 +148,20 @@
                     let html = '';
 
                     if (data.length === 0) {
-                        html = `<tr><td colspan="8">Belum ada data parkir</td></tr>`;
+                        html = `<tr><td colspan="9">Belum ada data parkir</td></tr>`;
                     } else {
                         data.forEach((p, i) => {
                             let statusBadge = p.status === 'MASUK' ?
                                 `<span class="badge-custom badge-masuk">MASUK</span>` :
                                 `<span class="badge-custom badge-keluar">KELUAR</span>`;
 
+                            let namaUser = rfidMap[p.rfid_uid] || "-";
+
                             html += `
                                 <tr>
                                     <td>${i + 1}</td>
                                     <td>${p.rfid_uid}</td>
+                                    <td>${namaUser}</td>
                                     <td>${p.lahan ? p.lahan.nama_lahan : '-'}</td>
                                     <td>${formatWaktu(p.waktu_masuk)}</td>
                                     <td>${formatWaktu(p.waktu_keluar)}</td>

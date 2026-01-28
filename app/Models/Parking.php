@@ -10,6 +10,7 @@ class Parking extends Model
 
     protected $fillable = [
         'rfid_uid',
+        'nama_pengguna',
         'lahan_id',
         'waktu_masuk',
         'waktu_keluar',

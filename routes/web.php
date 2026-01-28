@@ -11,3 +11,4 @@ Route::get('/', function () {
 Route::get('/parking', [ParkingController::class, 'index']);
 Route::get('/lahan', [LahanParkirController::class, 'index']);
 Route::get('/parking/data', [ParkingController::class, 'data']);
+Route::get('/lahan/data', [LahanParkirController::class, 'data']);
